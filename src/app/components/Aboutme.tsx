@@ -21,7 +21,7 @@ const AboutMe: React.FC = () => {
                 <div className="md:w-1/2 w-full text-left mb-10 md:mb-0 space-y-4">
                     <DecryptedText
                         text="Hi, I’m Sheeza — a creative and detail-oriented developer passionate about blending design and intelligence."
-                        animateOn="both"
+                        animateOn="view"
                         revealDirection="center"
                         speed={170}
                         className="text-base md:text-lg leading-relaxed"
@@ -35,7 +35,7 @@ const AboutMe: React.FC = () => {
               beautiful web experiences using Next.js, Tailwind, and GSAP. Every
               project I build reflects my curiosity, precision, and creative
               problem-solving mindset."
-                        animateOn="both"
+                        animateOn="view"
                         revealDirection="center"
                         speed={170}
                         className="text-base md:text-lg leading-relaxed"
@@ -44,7 +44,7 @@ const AboutMe: React.FC = () => {
 
                     <DecryptedText
                         text="My work focuses on crafting smooth, human-like AI experiences — from accounting chatbots to intelligent automation tools. I thrive on transforming complex ideas into sleek, functional, and scalable solutions with a touch of creative flair."
-                        animateOn="both"
+                        animateOn="view"
                         revealDirection="center"
                         speed={170}
                         className="text-base md:text-lg leading-relaxed"
