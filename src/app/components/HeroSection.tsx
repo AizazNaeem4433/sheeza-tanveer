@@ -1,4 +1,4 @@
-   /* eslint-disable */
+/* eslint-disable */
 
 "use client";
 
@@ -7,6 +7,7 @@ import { gsap } from "gsap";
 import { motion, useSpring } from "framer-motion";
 import localFont from "next/font/local";
 import Orb from "@/components/Orb";
+import router from "next/router";
 
 const xeolaFont = localFont({
   src: "../fonts/xeolad.otf",
@@ -95,89 +96,83 @@ export default function HeroSection() {
   }, []);
 
   return (
-    <section
-      onPointerMove={handlePointerMove}
-      onPointerEnter={handlePointerEnter}
-      onPointerLeave={handlePointerLeave}
-      style={{
-        position: "relative",
-        width: "100%",
-        height: "100vh",
-        overflow: "hidden",
-        backgroundColor: "black",
-      }}
-      className="flex items-center justify-center text-center"
-    >
-      {/* Background Orb */}
-      <div className="absolute inset-0 z-15" style={{ width: "100%", height: "100%" }}>
-        <Orb hoverIntensity={2} rotateOnHover={true} hue={0} forceHoverState={false} />
-      </div>
-
-      {/* Overlay */}
-      <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] z-0"></div>
-
-      {/* Mouse Follow Circle */}
-      <motion.div
+    <main className="relative w-full h-screen overflow-hidden bg-black flex items-center justify-center">
+      <section
+        onPointerMove={handlePointerMove}
+        onPointerEnter={handlePointerEnter}
+        onPointerLeave={handlePointerLeave}
         style={{
-          x: xSpring,
-          y: ySpring,
-          opacity: opacitySpring,
-          scale: scaleSpring,
-          translateX: "-50%",
-          translateY: "-50%",
+          position: "relative",
+          width: "100%",
+          height: "100vh",
+          overflow: "hidden",
+          backgroundColor: "black",
         }}
-        className="pointer-events-none fixed top-0 left-0 z-40 w-10 h-10 rounded-full bg-[#9b8cff]/60 blur-[2px]"
-      />
-
-      {/* Foreground Content */}
-      <div className="relative z-20 text-[#c5c5c5] px-6">
-        {/* Profile Image */}
-        <div
-          ref={imageRef}
-          className="opacity-0 w-32 h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-[#9b8cff] shadow-[0_0_40px_#9b8cff60] mb-6 items-center mx-auto scale-90 z-0"
-        >
-          <img
-            src="/hijab.png"
-            alt="Sheeza"
-            className="w-full h-full object-cover z-0"
-          />
+        className="flex flex-col md:flex-col items-center justify-center text-center px-4 sm:px-6 md:px-10 mt-8 sm:mt-10"
+      >
+        {/* Background Orb */}
+        <div className="absolute inset-0 z-15 w-full h-full">
+          <Orb hoverIntensity={2} rotateOnHover={true} hue={0} forceHoverState={false} />
         </div>
 
-        {/* Text */}
-        <h1 className="text-4xl md:text-5xl font-medium mb-6 leading-tight tracking-tight">
-          <span ref={(el) => setTextRef(el, 0)} className="opacity-0 inline-block">
-            Hay! I&apos;m{" "}
-            <span
-              className={`${xeolaFont.className} text-6xl md:text-7xl font-bold uppercase`}
-              style={{ color: "#9b8cff" }}
-            >
-              sheeza
-            </span>
-          </span>
-          <br />
-          <span
-            ref={(el) => setTextRef(el, 1)}
-            className="opacity-0 inline-block text-4xl md:text-5xl font-semibold text-[#c5c5c5]"
-          >
-            Developer & Designer
-          </span>
-          <br />
-          <span
-            ref={(el) => setTextRef(el, 2)}
-            className="opacity-0 inline-block text-2xl md:text-3xl font-light text-[#a3a3a3] mt-4"
-          >
-            I Build Agentic AI Systems That Think & Automate
-          </span>
-        </h1>
+        {/* Overlay */}
+        <div className="absolute inset-0 bg-black/60 backdrop-blur-[2px] z-0"></div>
 
-        {/* Button (optional) */}
-        <button
-          ref={buttonRef}
-          className="opacity-0 mt-2 px-8 py-3 border border-[#3D3D3D] text-[#c5c5c5] text-lg font-semibold rounded-full shadow-lg hover:scale-110 hover:shadow-[0_0_15px_#9b8cff80] transition-all duration-300 z-20 cursor-pointer"
-        >
-          Get in Touch
-        </button>
-      </div>
-    </section>
+        {/* Mouse Follow Circle */}
+        <motion.div
+          style={{
+            x: xSpring,
+            y: ySpring,
+            opacity: opacitySpring,
+            scale: scaleSpring,
+            translateX: "-50%",
+            translateY: "-50%",
+          }}
+          className="pointer-events-none fixed top-0 left-0 z-40 w-6 h-6 sm:w-8 sm:h-8 md:w-10 md:h-10 rounded-full bg-[#9b8cff]/60 blur-[2px]"
+        />
+
+        {/* Foreground Content */}
+        <div className="relative z-20 text-[#c5c5c5] px-4 sm:px-6 max-w-[90%] md:max-w-[700px] lg:max-w-[900px]">
+          {/* Profile Image */}
+          <div
+            ref={imageRef}
+            className="opacity-0 w-24 h-24 sm:w-32 sm:h-32 md:w-40 md:h-40 rounded-full overflow-hidden border-4 border-[#9b8cff] shadow-[0_0_40px_#9b8cff60] mb-6 items-center mx-auto scale-90 z-0"
+          >
+            <img
+              src="/hijab.png"
+              alt="Sheeza"
+              className="w-full h-full object-cover z-0"
+            />
+          </div>
+
+          {/* Text */}
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-medium mb-6 leading-tight tracking-tight">
+            <span ref={(el) => setTextRef(el, 0)} className="opacity-0 inline-block">
+              Hay! I&apos;m{" "}
+              <span
+                className={`${xeolaFont.className} text-5xl sm:text-6xl md:text-7xl font-bold uppercase`}
+                style={{ color: "#9b8cff" }}
+              >
+                sheeza
+              </span>
+            </span>
+            <br />
+            <span
+              ref={(el) => setTextRef(el, 1)}
+              className="opacity-0 inline-block text-2xl sm:text-3xl md:text-4xl font-semibold text-[#c5c5c5]"
+            >
+              Developer & Designer
+            </span>
+            <br />
+            <span
+              ref={(el) => setTextRef(el, 2)}
+              className="opacity-0 inline-block text-lg sm:text-xl md:text-2xl font-light text-[#a3a3a3] mt-4"
+            >
+              I Build Agentic AI Systems That Think & Automate
+            </span>
+          </h1>
+          </div>
+      </section>
+    </main>
   );
 }
